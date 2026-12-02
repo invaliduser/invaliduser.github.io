@@ -17,3 +17,9 @@ pom.xml.asc
 *.log
 site/resources/public/js/*
 .#*
+# Static-site authoring output
+author/node_modules/
+author/public/
+author/.build/
+author/.build-old/
+author/.build.lock
