@@ -27,11 +27,17 @@ Put articles in `content/`. `content/index.md` becomes `/index.html` (also `/`);
 `content/notes/example.md` becomes `/notes/example.html`. The first Markdown H1
 supplies the page title. Link using normal Markdown: `[example](/notes/example.html)`.
 
+The homepage reads your profile from `content/front_data.edn`. Put writings in
+`content/writings/`, including subdirectories: the homepage automatically lists
+all Markdown writings, sorted alphabetically by title. The builder exposes their
+`:title` and `:url` through `(author.core/writings)`. The list is generated in HTML;
+`content/index.md` stays as you wrote it.
+
 Non-Markdown files in `content/` keep their paths. Files in `assets/` appear under
 `/assets/`. Images, CSS, raw HTML, and raw script tags work. Paths target this
 GitHub Pages user site's domain root.
 
-See `content/index.md` for working examples of every fence:
+See `content/examples.md` for working examples of every fence:
 
 | Fence | Result |
 |---|---|
@@ -94,4 +100,4 @@ locally into repo-root `docs/`, commits source and generated output together,
 and pushes. Pages serves the committed output; `.nojekyll` skips Jekyll processing.
 
 Use `bb publish` after editing content: an ordinary Git push does not rebuild it.
-The sample article is a playground for the new system.
+The examples article is a playground for the authoring system.

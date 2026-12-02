@@ -45,6 +45,17 @@
 (defn article-name [file]
   (-> (str (fs/relativize "content" file)) (str/replace #"\\" "/") (str/replace #"\.md$" "")))
 
+(defn article-title [file]
+  (or (second (re-find #"(?m)^# (.+)$" (slurp (str file))))
+      (article-name file)))
+
+(defn writings []
+  (->> (fs/glob "content/writings" "**")
+       (filter #(and (fs/regular-file? %) (str/ends-with? (str %) ".md")))
+       (map (fn [file] {:title (article-title file)
+                       :url (str "/" (article-name file) ".html")}))
+       (sort-by (juxt #(str/lower-case (:title %)) :url))))
+
 (defn article-ns [name]
   (symbol (str "article.p" (subs (str/replace (str (java.util.UUID/nameUUIDFromBytes (.getBytes name))) "-" "") 0 16))))
 
@@ -83,7 +94,7 @@
                  (let [token (str "AUTHORHTML" (count @replacements) "END")]
                    (swap! replacements assoc token html)
                    (str "\n\n" token "\n\n")))
-        title (or (second (re-find #"(?m)^# (.+)$" (slurp (str file)))) name)]
+        title (article-title file)]
     (try
       (binding [*ns* build-ns]
         (refer 'clojure.core)
