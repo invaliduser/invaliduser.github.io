@@ -1,4 +1,4 @@
-(ns site.ds-exhibit
+(ns site.pages.ds-exhibit
   (:require [datascript.core :as ds]
             [rum.core :as rum]))
 

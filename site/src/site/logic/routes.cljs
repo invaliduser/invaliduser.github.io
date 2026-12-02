@@ -36,12 +36,11 @@
   (rfe/start!
     (rf/router routes)
     (fn [m]
-      (reset! page-atom (or m front/splash)))
+      (reset! page-atom (or m {:data {:view front/splash}})))
 
     ;; set to false to enable HistoryAPI
     #_{:use-fragment false}
 
     {:use-fragment (if (= js/window.location.hostname"invaliduser.github.io")
                      false
-                     true)}
-    ))
+                     true)}))
