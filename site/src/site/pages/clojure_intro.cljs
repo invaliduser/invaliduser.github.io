@@ -197,7 +197,7 @@ If we substitute this in, it works just the same:
 
   %clb%(range 10)%cle%                         =>    (0 1 2 3 4 5 6 7 8 9)
 
-  %clb%(map       inc        (range 10))%cle%  =>    (1 2 3 4 5 6 7 8 9 10)
+  %clb%(map inc (range 10))%cle%  =>    (1 2 3 4 5 6 7 8 9 10)
 
   %clb%(map (fn [n] (+ n 1)) (range 10))%cle%  =>    (1 2 3 4 5 6 7 8 9 10)
 
