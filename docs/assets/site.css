@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; font: 18px/1.6 system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 48rem; margin: 3rem auto; padding: 0 1.2rem; }
+a { color: #5289db; }
+pre, textarea { font: .9rem/1.5 ui-monospace, monospace; }
+pre { overflow: auto; padding: .8rem; background: #8881; }
+textarea { box-sizing: border-box; width: 100%; padding: .8rem; }
+button { cursor: pointer; font: inherit; padding: .2rem .8rem; }
+.evalable, .widget { margin: 1.5rem 0; }
+table { border-collapse: collapse; } td, th { padding: .3rem .8rem; border-bottom: 1px solid #8885; }
+img, svg { max-width: 100%; }

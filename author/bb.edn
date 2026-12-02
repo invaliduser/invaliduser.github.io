@@ -1,0 +1,7 @@
+{:paths ["src"]
+ :deps {markdown-clj/markdown-clj {:mvn/version "1.12.2"}}
+ :tasks
+ {build {:doc "Build the static site" :requires ([author.core :as a]) :task (a/build!)}
+  dev {:doc "Build, watch, serve, and refresh (optional port)" :requires ([author.core :as a]) :task (a/dev! (or (some-> *command-line-args* first parse-long) 8000))}
+  publish {:doc "Build, commit all repository changes, and push" :requires ([author.core :as a]) :task (a/publish! *command-line-args*)}
+  clean {:doc "Remove generated output" :requires ([author.core :as a]) :task (a/clean!)}}}
